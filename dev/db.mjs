@@ -4,13 +4,14 @@ import { readFile } from 'node:fs/promises';
 export async function openDb() {
   const db = new PGlite();
   await db.exec('create role anon; create role authenticated; grant usage on schema public to anon;');
-  await db.exec(await readFile(new URL('../db/schema.sql', import.meta.url), 'utf8'));
+  for (const f of ['schema.sql', '002_study_songs.sql']) await db.exec(await readFile(new URL('../db/' + f, import.meta.url), 'utf8'));
   return db;
 }
 const ARGS = {
   join_board: ['p_invite', 'p_name'], get_board: ['p_secret'],
   set_tick: ['p_secret', 'p_week', 'p_kind', 'p_count'],
   rename_me: ['p_secret', 'p_name'], leave_board: ['p_secret'],
+  add_song: ['p_secret', 'p_kind', 'p_yt', 'p_title'], remove_song: ['p_secret', 'p_id'],
 };
 // Calls a function the way the public API does: as the anon role.
 export async function rpc(db, fn, body) {

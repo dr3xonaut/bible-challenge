@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { initStudy } from './study.js';
 
 // [kind, label, points, unit, weekly maximum]. The maximums are also enforced in db/schema.sql.
 const CHALLENGES = [
@@ -25,6 +26,10 @@ const ERRORS = {
   bad_name: 'Enter a name of 1 to 40 characters.',
   board_full: 'This board is full.',
   bad_week: 'The week has changed. Reload the page, then tick again.',
+  song_exists: 'That song is already on the list.',
+  bad_song: 'That song could not be added. Check the link and the title.',
+  too_many_songs: 'The list is full. Remove a song first.',
+  owner_only: 'Only the board owner can change the songs.',
   unknown_member: 'You are no longer on this board. Ask for an invite link to join again.',
 };
 const REFRESH_MS = 20000, SAVE_DELAY_MS = 350;
@@ -140,7 +145,7 @@ function status(text, slot = 'save') {
 function showJoin(message = '') {
   key = null; board = null; changes++;
   for (const p of pending.values()) clearTimeout(p.timer);
-  pending.clear();
+  pending.clear(); study.end();
   $('#app').hidden = true; $('#join').hidden = false;
   $('#join-form').hidden = !invite; $('#no-invite').hidden = !!invite;
   status(message); status('', 'load');
@@ -149,7 +154,7 @@ function showBoard() {
   $('#join').hidden = true; $('#app').hidden = false;
   const base = location.origin + location.pathname;
   $('#lnk').textContent = `${base}#join=${board.invite}`;
-  render();
+  render(); study.update(board.songs, board.owner);
 }
 function verse() {
   const weeks = Math.round((monday() - new Date(VERSES[0][0] + 'T00:00:00')) / 6048e5);
@@ -247,6 +252,13 @@ $('#leave').onclick = async () => {
   try { await call('leave_board', { p_secret: key }); store.set(null); invite = board.invite; showJoin('You have left the board and your data is deleted.'); }
   catch (e) { status(ERRORS[e.message] || 'You are still on the board. Check your connection and try again.'); }
 };
+
+// Runs a change to the song list, then reloads the board. Returns whether it worked.
+async function changeSongs(fn, body) {
+  try { await call(fn, { p_secret: key, ...body }); changes++; status(''); await refresh(); return true; }
+  catch (e) { status(ERRORS[e.message] || 'The song list was not changed. Check your connection and try again.'); return false; }
+}
+const study = initStudy(changeSongs);
 
 // ---- start ----
 function open() {

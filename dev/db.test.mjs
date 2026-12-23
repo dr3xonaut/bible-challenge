@@ -44,6 +44,21 @@ test('responses never include keys', async () => {
   const s = JSON.stringify(await board(a));
   assert.ok(!s.includes(a) && !s.includes(b) && !s.includes('hash'));
 });
+test('only the owner, the first to join, changes the songs', async () => {
+  const add = (s, kind, yt, title = 'Song') => rpc(db, 'add_song', { p_secret: s, p_kind: kind, p_yt: yt, p_title: title });
+  assert.deepEqual([(await board(a)).owner, (await board(b)).owner], [true, false]);
+  await add(a, 'video', 'abcdefghi_-'); await add(a, 'playlist', 'PLabcdefghijklmnop', ' Mix ');
+  await assert.rejects(add(a, 'video', 'abcdefghi_-'), /song_exists/);
+  for (const [k, y, t] of [['video', 'short'], ['video', 'abc"efghi_-'], ['film', 'abcdefghi_-'], ['video', 'bbbbbbbbbbb', ' '], ['video', null]])
+    await assert.rejects(add(a, k, y, t), /bad_song/);
+  const { songs } = await board(b);
+  assert.deepEqual(songs.map(s => s.title), ['Song', 'Mix']);
+  await assert.rejects(add(b, 'video', 'ccccccccccc'), /owner_only/);
+  await assert.rejects(rpc(db, 'remove_song', { p_secret: b, p_id: songs[0].id }), /owner_only/);
+  await assert.rejects(add('nope', 'video', 'ccccccccccc'), /unknown_member/);
+  await rpc(db, 'remove_song', { p_secret: a, p_id: songs[0].id });
+  assert.equal((await board(b)).songs.length, 1);
+});
 test('rename, limit and leave', async () => {
   await assert.rejects(rpc(db, 'rename_me', { p_secret: b, p_name: 'ADA B' }), /name_taken/);
   await rpc(db, 'rename_me', { p_secret: b, p_name: 'Benjamin' });

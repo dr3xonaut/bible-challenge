@@ -6,8 +6,8 @@
 <title>Bible Challenge</title>
 <meta name="description" content="A weekly Bible challenge with friends: reading, memory verse, fasting, prayer and sharing.">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23bde845'/%3E%3Cpath d='M8 3v10M5 6h6' stroke='%231c2a03' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -40,6 +40,22 @@
         <div class="bh"><div><h2 id="bh">Leaderboard</h2><span class="eb" id="wk"></span></div>
           <div class="seg" role="group" aria-label="Board"><button type="button" id="t-week" aria-pressed="true">This week</button><button type="button" id="t-all" aria-pressed="false">All time</button></div></div>
         <ol class="board" id="board"></ol>
+      </section>
+      <section class="panel" id="study">
+        <div class="bh"><div><h2>Study time</h2><span class="eb" id="st-state">Ready</span></div><b class="clock" id="st-clock" role="timer">30:00</b></div>
+        <div class="st-row">
+          <div class="ctr" id="st-len"><button type="button" id="st-less" aria-label="15 minutes less">−</button><span id="st-min">30 min</span><button type="button" id="st-more" aria-label="15 minutes more">+</button></div>
+          <button class="btn" type="button" id="st-go">Start</button><button class="btn ghost" type="button" id="st-end" hidden>End</button>
+          <label class="check"><input type="checkbox" id="st-music" checked> Play music</label>
+        </div>
+        <p class="note" id="st-note" role="status"></p>
+        <div class="player" id="st-player" hidden></div>
+        <h3 class="eb">Recommended songs</h3>
+        <ul class="songs" id="st-songs"></ul>
+        <form id="st-add" hidden>
+          <label for="st-url">Add a YouTube song or playlist</label>
+          <div class="link"><input id="st-url" type="url" required placeholder="https://www.youtube.com/watch?v=…"><input id="st-title" required maxlength="100" placeholder="Title" aria-label="Title"><button class="btn ghost">Add</button></div>
+        </form>
       </section>
       <section class="inv">
         <div><div class="eb">Invite</div><h2>Bring someone along <span id="count"></span></h2>
