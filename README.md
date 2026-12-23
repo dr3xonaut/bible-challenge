@@ -27,3 +27,8 @@ update private.settings set invite_code = default;                -- cancel the 
 delete from private.members where lower(name) = lower('Name');    -- remove someone and their ticks
 update private.members set is_owner = (lower(name) = lower('Name')); -- hand over the song list
 ```
+
+## Third-party code
+
+`site/vendor/three.js` is Three.js 0.188.0 (MIT), bundled with esbuild from only the exports `site/wraps.js` uses.
+The wrap visuals are original. Study time loads YouTube's player only when someone starts music.

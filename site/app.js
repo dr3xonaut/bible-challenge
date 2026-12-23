@@ -1,5 +1,6 @@
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { initStudy } from './study.js';
+import { initWraps } from './wraps.js';
 
 // [kind, label, points, unit, weekly maximum]. The maximums are also enforced in db/schema.sql.
 const CHALLENGES = [
@@ -145,7 +146,7 @@ function status(text, slot = 'save') {
 function showJoin(message = '') {
   key = null; board = null; changes++;
   for (const p of pending.values()) clearTimeout(p.timer);
-  pending.clear(); study.end();
+  pending.clear(); study.end(); wraps.close();
   $('#app').hidden = true; $('#join').hidden = false;
   $('#join-form').hidden = !invite; $('#no-invite').hidden = !!invite;
   status(message); status('', 'load');
@@ -193,6 +194,7 @@ function render() {
     row.querySelector('span').textContent = n;
     minus.setAttribute('aria-disabled', n <= 0); plus.setAttribute('aria-disabled', n >= +row.dataset.max);
   }
+  wraps.update();
   const people = board.members.map(m => {
     const weeks = weeksOf(m);
     return { ...m, now: points(weeks[week]), all: Object.values(weeks).reduce((a, w) => a + points(w), 0), run: streak(weeks) };
@@ -259,6 +261,7 @@ async function changeSongs(fn, body) {
   catch (e) { status(ERRORS[e.message] || 'The song list was not changed. Check your connection and try again.'); return false; }
 }
 const study = initStudy(changeSongs);
+const wraps = initWraps(CHALLENGES, () => ({ name: mine().name, weeks: weeksOf(mine()) }));
 
 // ---- start ----
 function open() {

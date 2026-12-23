@@ -16,7 +16,7 @@ http.createServer(async (q, s) => {
     } else if (path === '/config.js') send(200, TYPES.js, "export const SUPABASE_URL='',SUPABASE_KEY='local';");
     else {
       const f = path === '/' ? 'index.html' : path.slice(1);
-      if (!/^[\w-]+\.\w+$/.test(f)) throw 0;
+      if (!/^(vendor\/)?[\w-]+(\.[\w-]+)+$/.test(f)) throw 0;
       send(200, TYPES[f.split('.').pop()] || 'application/octet-stream', await readFile(new URL('../site/' + f, import.meta.url)));
     }
   } catch { send(404, 'text/plain', 'Not found'); }

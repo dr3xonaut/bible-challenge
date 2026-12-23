@@ -70,11 +70,25 @@
       <section class="panel"><h2>Your week</h2><div id="mine"></div>
         <div class="tot"><span class="eb">Your points</span><b id="mytot">0</b></div>
         <p class="note">You log your own ticks. Your counts are visible to everyone on the board.</p></section>
+      <section class="panel"><div class="eb">Monthly wrap</div><h2>Your month, in 3D</h2>
+        <p class="note">Make a picture or a 6-second video of your month to post. It shows only your own stats.</p>
+        <p class="note" id="wrap-empty">Tick a challenge to unlock your first wrap.</p>
+        <div class="acts"><button class="btn" type="button" id="wrap-open">Open your wrap</button></div></section>
       <section class="panel"><div class="eb">You are</div><h2 id="myname"></h2>
         <p class="note">Your personal link signs you in on another phone or browser, or if this one is cleared. Save it somewhere private: anyone with it can change your ticks.</p>
         <div class="acts"><button class="btn" type="button" id="c-me">Copy personal link</button><button class="btn ghost" type="button" id="rename">Change name</button><button class="btn ghost danger" type="button" id="leave">Leave board</button></div></section>
     </aside>
   </div>
+  <dialog id="wrap" aria-label="Monthly wrap">
+    <canvas id="wrap-canvas" role="img"></canvas>
+    <div class="wrap-side">
+      <label for="wrap-month">Month</label><select id="wrap-month"></select>
+      <label class="check"><input type="checkbox" id="wrap-name"> Show my name</label>
+      <p class="note">Posting this tells people about your faith and habits. It stays on this device until you share it.</p>
+      <div class="acts"><button class="btn" type="button" id="wrap-image">Share picture</button><button class="btn ghost" type="button" id="wrap-video">Make video</button><button class="btn" type="button" id="wrap-send" hidden>Share video</button><button class="btn ghost" type="button" id="wrap-close">Close</button></div>
+      <p class="note" id="wrap-note" role="status"></p>
+    </div>
+  </dialog>
   <p id="ok" class="toast" role="status"></p>
 </main>
 </body>
