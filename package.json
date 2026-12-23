@@ -1,0 +1,10 @@
+{
+  "name": "bible-challenge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/server.mjs",
+    "test": "node --test dev/*.test.mjs"
+  },
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0" }
+}

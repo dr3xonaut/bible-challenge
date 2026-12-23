@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible Challenge</title>
+<meta name="description" content="A weekly Bible challenge with friends: reading, memory verse, fasting, prayer and sharing.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23bde845'/%3E%3Cpath d='M8 3v10M5 6h6' stroke='%231c2a03' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div><div class="eb">Weekly challenge</div><h1>Bible <span class="mark">Challenge</span></h1>
+      <p>Read, memorise, fast, pray and share together. Points reset every Monday; the all-time board keeps counting.</p></div>
+  </header>
+  <div id="status" class="status" role="status" hidden></div>
+  <noscript><div class="status">This page needs JavaScript.</div></noscript>
+
+  <section id="join" class="panel join" hidden>
+    <form id="join-form">
+      <h2>Join the board</h2>
+      <p class="note">No account needed. Everyone on the board, and anyone with the invite link who joins, can see your name, counts, points and streak.</p>
+      <label for="name">Your name</label>
+      <div class="link"><input id="name" maxlength="40" required autocomplete="name"><button class="btn">Join</button></div>
+    </form>
+    <div id="no-invite"><h2>You need an invite</h2>
+      <p class="note">Ask someone on the board for the invite link. Already a member? Open your personal link on this device.</p></div>
+  </section>
+
+  <div id="app" class="grid" hidden>
+    <div class="side">
+      <section class="panel">
+        <div class="bh"><div><h2 id="bh">Leaderboard</h2><span class="eb" id="wk"></span></div>
+          <div class="seg" role="group" aria-label="Board"><button type="button" id="t-week" aria-pressed="true">This week</button><button type="button" id="t-all" aria-pressed="false">All time</button></div></div>
+        <ol class="board" id="board"></ol>
+      </section>
+      <section class="inv">
+        <div><div class="eb">Invite</div><h2>Bring someone along <span id="count"></span></h2>
+          <p class="note">Send them this link. They add a name and start ticking; no account needed. Anyone who has the link can join, so share it only with people you want on the board.</p></div>
+        <div><b class="label">Invite link</b><div class="link"><code id="lnk"></code><button class="btn" type="button" id="c-link">Copy link</button></div></div>
+        <div><label for="msg">Invite message</label><textarea id="msg" rows="6"></textarea>
+          <button class="btn ghost" type="button" id="c-msg">Copy message</button></div>
+      </section>
+    </div>
+    <aside class="side">
+      <section class="verse"><div class="eb">This week's memory verse</div><div class="ref" id="vref"></div><q id="vtext"></q><small>King James Version</small></section>
+      <section class="panel"><h2>Your week</h2><div id="mine"></div>
+        <div class="tot"><span class="eb">Your points</span><b id="mytot">0</b></div>
+        <p class="note">You log your own ticks. Your counts are visible to everyone on the board.</p></section>
+      <section class="panel"><div class="eb">You are</div><h2 id="myname"></h2>
+        <p class="note">Your personal link signs you in on another phone or browser, or if this one is cleared. Save it somewhere private: anyone with it can change your ticks.</p>
+        <div class="acts"><button class="btn" type="button" id="c-me">Copy personal link</button><button class="btn ghost" type="button" id="rename">Change name</button><button class="btn ghost danger" type="button" id="leave">Leave board</button></div></section>
+    </aside>
+  </div>
+  <p id="ok" class="toast" role="status"></p>
+</main>
+</body>
+</html>
