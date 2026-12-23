@@ -4,7 +4,7 @@
  --ink:light-dark(#262626,#f2f2ec);--ink2:light-dark(#585858,#a9aaa2);--line:light-dark(#dcdbd5,#2f302b);--line2:light-dark(#8f8c88,#6a6b64);
  --accent:light-dark(#bde845,#c3ee4a);--accent-hover:light-dark(#a8d62c,#d2f46e);--on-accent:#1c2a03;--accent-text:light-dark(#3b5a08,#c3ee4a);--accent-subtle:light-dark(#e9f5c4,#2a370c);
  --feature:light-dark(#262626,#1f201d);--on-feature:#f2f2ec;--on-feature2:#a9aaa2;--danger:light-dark(#b8321a,#ff8a73);
- --sans:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.625,.05,0,1)}
+ --sans:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);letter-spacing:-.02em;overflow-x:clip;

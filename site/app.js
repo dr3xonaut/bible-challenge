@@ -1,15 +1,8 @@
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { CHALLENGES, monday, points, streak, ymd } from './week.js';
 import { initStudy } from './study.js';
 import { initWraps } from './wraps.js';
 
-// [kind, label, points, unit, weekly maximum]. The maximums are also enforced in db/schema.sql.
-const CHALLENGES = [
-  ['read', 'Read your plan', 5, 'per day, up to 7', 7],
-  ['verse', 'Say the memory verse from memory', 30, 'once', 1],
-  ['fast', 'Keep a fast', 20, 'per fast', 7],
-  ['pray', 'Pray for 20 minutes', 10, 'per session', 14],
-  ['share', 'Share an insight with someone', 10, 'per share', 7],
-];
 // One verse per week, by Monday. After the last one, the list starts again.
 const VERSES = [
   ['2026-12-21', 'Luke 2:11', 'For unto you is born this day in the city of David a Saviour, which is Christ the Lord.'],
@@ -37,9 +30,6 @@ const REFRESH_MS = 20000, SAVE_DELAY_MS = 350;
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const monday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; };
-const points = w => CHALLENGES.reduce((sum, [k, , p]) => sum + (w?.[k] || 0) * p, 0);
 
 const store = {
   get() { try { return localStorage.getItem('bible-challenge-key'); } catch { return null; } },
@@ -75,13 +65,6 @@ function weeksOf(m) {
   const out = { ...m.weeks };
   for (const [kind, p] of pending) out[p.week] = { ...out[p.week], [kind]: p.count };
   return out;
-}
-// A week still in progress never breaks a streak.
-function streak(weeks) {
-  const d = monday(); let n = 0;
-  if (!points(weeks[ymd(d)])) d.setDate(d.getDate() - 7);
-  while (points(weeks[ymd(d)])) { n++; d.setDate(d.getDate() - 7); }
-  return n;
 }
 
 // ---- saving ticks ----

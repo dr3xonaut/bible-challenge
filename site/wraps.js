@@ -10,7 +10,7 @@ export function monthOf(week) {
 }
 export function monthStats(weeks, month, challenges) {
   const own = Object.entries(weeks).filter(([w]) => monthOf(w) === month);
-  const counts = challenges.map(([kind, label, p]) => ({ kind, label, points: p, n: own.reduce((a, [, c]) => a + (c[kind] || 0), 0) }));
+  const counts = challenges.map(([kind]) => ({ kind, n: own.reduce((a, [, c]) => a + (c[kind] || 0), 0) }));
   const perWeek = own.map(([, c]) => challenges.reduce((a, [k, , p]) => a + (c[k] || 0) * p, 0));
   return { month, counts, total: perWeek.reduce((a, b) => a + b, 0), best: Math.max(0, ...perWeek), active: perWeek.filter(Boolean).length };
 }
@@ -38,7 +38,7 @@ async function makeScene(stats) {
   const rings = stats.counts.map((c, i) => {
     const radius = 1.55 + i * .72, slots = Math.round(radius * 9), on = Math.min(slots, c.n);
     const group = new T.Group(), meshes = [[on, c.n && c.n === top ? lit : pale, 0], [slots - on, dim, on]].filter(m => m[0]).map(([n, mat, from]) => {
-      const mesh = new T.InstancedMesh(page, mat, n); mesh.frustumCulled = false; group.add(mesh); return { mesh, n, from, lit: mat !== dim };
+      const mesh = new T.InstancedMesh(page, mat, n); mesh.frustumCulled = false; group.add(mesh); return { mesh, n, from, raised: mat !== dim };
     });
     root.add(group); return { group, meshes, radius, slots, i };
   });
@@ -49,10 +49,10 @@ async function makeScene(stats) {
     canvas: gl.domElement,
     draw(t) {           // t runs from 0 to 1 and joins up with itself, so clips loop
       root.rotation.y = t * TAU / 5;
-      for (const { meshes, radius, slots, i } of rings) for (const { mesh, n, from, lit } of meshes) {
+      for (const { meshes, radius, slots, i } of rings) for (const { mesh, n, from, raised } of meshes) {
         for (let k = 0; k < n; k++) {
           const a = (from + k) / slots * TAU + i * .5, wave = Math.sin(a * 3 + t * TAU + i);
-          const h = lit ? 1.05 + .4 * wave : .16;
+          const h = raised ? 1.05 + .4 * wave : .16;
           o.position.set(Math.cos(a) * radius, h / 2 - .5, Math.sin(a) * radius); o.rotation.set(0, -a + .45, 0); o.scale.set(1, h, 1);
           o.updateMatrix(); mesh.setMatrixAt(k, o.matrix);
         }
